@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>老猪的量化笔记</title>
+  <meta name="description" content="老猪的量化笔记：从飞书量化文件夹整理出的策略脑图，覆盖收益来源、选股、择时、已写规则和验收。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">老猪的量化笔记</a>
+      <label class="search-wrap">
+        <span class="sr-only">搜索笔记</span>
+        <input class="search" id="search" type="search" placeholder="搜索策略、因子、指标" />
+      </label>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap reveal">
+      <p class="eyebrow">飞书「量化」文件夹 · 学习笔记</p>
+      <h1>老猪的量化笔记</h1>
+      <p class="lead">先按赚的是哪一类钱分开，再落到选股、择时，以及笔记里已经写清买卖条件的策略。验收放在最后，用来决定一条规则能不能留下。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#map">看脑图</a>
+        <a class="btn btn-ghost" href="#rules">已写规则</a>
+      </div>
+      <p class="note">整理自文件夹里能读到的文字。截图里的公式和买卖点图没有逐张转写。量化入门-风险目前只有标题。内容只作学习记录，不构成投资建议。</p>
+    </section>
+
+    <section class="wrap section" id="map">
+      <div class="section-head">
+        <h2>策略全貌</h2>
+        <p>点节点会跳到对应章节。手机上按分支展开。</p>
+      </div>
+      <div class="map-panel" id="mindmap" aria-label="量化策略脑图"></div>
+      <figure class="preview">
+        <img src="./assets/mindmap-preview.jpg" alt="飞书量化策略脑图原图" />
+        <figcaption>飞书画板原图，便于对照节点名称。</figcaption>
+      </figure>
+    </section>
+
+    <div class="wrap layout">
+      <nav class="toc" aria-label="目录">
+        <a href="#money">赚什么钱</a>
+        <a href="#pick">选股</a>
+        <a href="#timing">择时</a>
+        <a href="#rules">已写规则</a>
+        <a href="#check">怎么验收</a>
+        <a href="#later">后续补记</a>
+        <a href="#sources">笔记对照</a>
+      </nav>
+
+      <div class="content">
+        <section class="section" id="money" data-search="趋势 震荡 套利 高频 网格 alpha beta 股票 期权 CTA FOF">
+          <h2>赚什么钱</h2>
+          <p>来自「量化2-什么是量化」和「量化交易入门」。总收益写成 alpha 加上 beta 乘以市场。</p>
+          <div class="cards">
+            <article class="card" data-search="趋势 双均线 MACD 动量 海龟">
+              <h3>趋势</h3>
+              <p>顺着已有方向持有。代表是双均线、MACD、动量、海龟。</p>
+            </article>
+            <article class="card" data-search="震荡 网格 印花税">
+              <h3>震荡</h3>
+              <p>在区间里低买高卖。网格交易按价格分层挂单，A 股要计入印花税。</p>
+            </article>
+            <article class="card" data-search="套利 估值">
+              <h3>套利</h3>
+              <p>卖出估值高的、买入估值低的，追求更稳的价差，而不是单边方向。</p>
+            </article>
+            <article class="card" data-search="高频">
+              <h3>高频</h3>
+              <p>笔记只列了类别，没有写出具体规则。</p>
+            </article>
+          </div>
+          <p>标的按「量化交易的开发流程」分成股票、期权、CTA、FOF。信号上还点到了单边、多因子、动量、二八轮动和海龟，这几项多数还停在分类，没有写成可回测规则。</p>
+        </section>
+
+        <section class="section" id="pick" data-search="选股 白马 成长 规模 价值 质量 逆向三因子 Alpha191">
+          <h2>选股</h2>
+          <p>来自「量化选股」「量化-因子分析」和「量化-量化交易策略实战」。技术面用指标，基本面看公司自身和外部因素。选股只是提高胜率的工具，笔记要求分散持有，并先把个股基本面研究清楚。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>因子</th><th>笔记里用的指标</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search="成长 营收 净利润 毛利率"><td>成长</td><td>营收同比、营收环比、营收总额；净利润同比、净利润环比、营业利润率、销售净利率、销售毛利率。</td></tr>
+                <tr data-search="规模 市值 股本 小市值 ST"><td>规模</td><td>总市值、流通市值、总股本、流通股本。笔记认为 A 股小市值收益更高，并要求剔除 ST 和垃圾股。</td></tr>
+                <tr data-search="价值 PB PS PE 市净率 市盈率"><td>价值</td><td>市净率、市销率、静态市盈率、动态市盈率。目标是找相对低价、被低估的股票。</td></tr>
+                <tr data-search="质量 ROE ROA"><td>质量</td><td>ROE（税后利润 / 所有者权益）、ROA（净利润 / 平均资产总额）。</td></tr>
+                <tr data-search="价量 Alpha191 VWAP"><td>价量与主题</td><td>价量、当日可得的单季财务、行业、概念、指数、资金流。短周期价量见 Alpha191，举例是 alpha013：最高价减最低价后开方，再减 VWAP。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>白马股的做法是先对股票池排序，取符合条件的前 20，调仓时不在池子里的卖掉。具体筛选条件写在截图里，正文没有展开。</p>
+          <p>因子检验按「量化-因子分析」：构造因子，选股，建股票池，再回测。把股票按因子分成五档，看各档平均收益、持有 1、5、10 天的收益、累计收益，以及做多第五档、做空第一档的多空收益。IC 看预测和实现的相关，换手率用来估交易成本和因子是否稳定。</p>
+        </section>
+
+        <section class="section" id="timing" data-search="择时 趋向 反趋向 压力 支撑 量价 情绪">
+          <h2>择时</h2>
+          <p>来自「量化择时」。择时是用量化方法判断买卖点。笔记把方法分成趋势择时和市场情绪择时，技术指标默认三条假设：市场行为涵盖信息、价格沿趋势移动、历史会重演。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>类别</th><th>指标和用法</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search="MA MACD DMA EMV VMA 250"><td>趋向</td><td>跟踪趋势，不负责抄顶抄底。MA、MACD、DMA、EMV、UOS、GDX、JS、VMA。MA 的买点和卖点以第一、第二种最常用。价格在 VMA 上方偏强，下方偏弱。250 日线用来看牛熊。</td></tr>
+                <tr data-search="RSI 威廉 KDJ 超买 超卖"><td>反趋向</td><td>抓转折。RSI 大于 80 超买，小于 20 超卖。威廉指标高于 80 视为超卖、准备买，低于 20 视为超买、准备卖，偏短线。KDJ 对中短期更敏感，笔记里和 60 日均线一起用时回测较好。</td></tr>
+                <tr data-search="BOLL MIKE 布林带"><td>压力支撑</td><td>通道。BOLL、MIKE、XS。布林带变窄视为变盘在即；向上穿越上轨回档概率大，向下穿越下轨反弹概率大。</td></tr>
+                <tr data-search="OBV VOL 量价"><td>量价</td><td>OBV、VOL。价创新高而 OBV 不创新高，视为头部；价创新低而 OBV 不创新低，视为底部。OBV 不单独使用。高位放量滞涨，笔记解读为资金离场。盘整按涨跌幅大约 15% 以内。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>「量化交易的开发流程」给出的组合顺序是：先用均线或布林中轨判断趋势，再用 KDJ 找短期节奏，最后用成交量确认。KDJ 在单边行情里容易钝化，所以先判断是不是震荡。</p>
+        </section>
+
+        <section class="section" id="rules" data-search="双均线 KDJ MA RSI 能量 布林带 低估值 板块轮动 大小盘 逆向三因子">
+          <h2>已经写清规则的策略</h2>
+          <p>规则来自「量化-量化交易策略实战」，双均线的 A 股评价来自「书籍-量化黑盒-笔记1」。</p>
+          <div class="cards">
+            <article class="card" id="rule-ma" data-search="双均线 塞科塔">
+              <h3>双均线</h3>
+              <p>比较短周期和长周期均线的相对位置决定多空。塞科塔的趋势跟随在 A 股盈利有限，笔记认为更适合防守。</p>
+            </article>
+            <article class="card" id="rule-kdj" data-search="KDJ 交叉">
+              <h3>KDJ</h3>
+              <p>K 在 20 附近向上交叉 D 时买入；K 在 80 左右向下交叉 D 时卖出。</p>
+            </article>
+            <article class="card" id="rule-rsi" data-search="MA RSI 500亿">
+              <h3>MA-RSI</h3>
+              <p>先选市值大于 500 亿，排除 ST、科创、创业、退市和次新，按净利润环比增长率降序。价格在 200 日均线上方且 RSI-10 小于 25 时买入。RSI-10 大于 40，或持有 N 天后下跌超过 5% 时卖出。</p>
+            </article>
+            <article class="card" id="rule-energy" data-search="AR BR CR VR 能量">
+              <h3>能量指标</h3>
+              <p>AR、BR、CR、VR。四项都小于 100 且 BR 小于 AR 时买入；这四项大于 150 时卖出。</p>
+            </article>
+            <article class="card" id="rule-boll" data-search="布林带">
+              <h3>布林带</h3>
+              <p>价格穿越外侧压力线或支撑线视为卖点或买点。价格沿轨道运行后回头突破第二条线，也视为买卖点。</p>
+            </article>
+            <article class="card" id="rule-value" data-search="低估值 市净率 月调">
+              <h3>低估值</h3>
+              <p>市净率小于 1，负债低于市场平均，流动资产至少是流动负债的 1.2 倍，每月调仓。可选止损：十天内沪深 300 跌 10% 清仓，或价格跌破 10 日均线、出现死叉。</p>
+            </article>
+            <article class="card" id="rule-sector" data-search="板块轮动 新能源 市净率">
+              <h3>板块轮动</h3>
+              <p>持有新能源指数成分股里市净率最低的股票，每周检查，出现更低的就换。板块本身也可以换成更热或受调控的板块。</p>
+            </article>
+            <article class="card" id="rule-size" data-search="大小盘 沪深300 创业板">
+              <h3>大小盘轮动</h3>
+              <p>用沪深 300 对创业板的相对强弱 RS。RS 大于 0 持有沪深 300 ETF，否则持有创业板 ETF。一阶导看方向，二阶导看加速还是减速，中间做过正弦滤波。</p>
+            </article>
+            <article class="card" id="rule-ff" data-search="逆向三因子 Fama French VROC12">
+              <h3>逆向三因子</h3>
+              <p>全 A 剔除 ST。每月第一个交易日前，把市值、残差波动率、情绪因子 VROC12 等权合成 Z-Score，取最低的 50 只等权持有。这是对 Fama-French 市场、市值、账面市值比三因子的反向用法，笔记认为原三因子在 2016 年之后的 A 股表现不好。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="check" data-search="回测 夏普 回撤 IC 模拟盘 半年">
+          <h2>怎么验收</h2>
+          <p>开发循环来自「量化交易的开发流程」：策略编写、回测、优化反复迭代，历史数据上可行后再上模拟盘。笔记给的门槛是模拟盘至少半年，并且模拟盘收益为正。</p>
+          <p>回测流程来自「量化交易入门-回测」：设定股票池、时间和初始资金，接入历史数据，处理订单并取消未完成订单。</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>指标</th><th>笔记中的含义</th></tr>
+              </thead>
+              <tbody>
+                <tr data-search="Alpha"><td>Alpha</td><td>超额收益。</td></tr>
+                <tr data-search="Beta"><td>Beta</td><td>策略和大盘的相关性。</td></tr>
+                <tr data-search="夏普"><td>夏普比率</td><td>每承担一单位风险得到的收益，收益减基准后再除以收益波动率。笔记认为大于 1 才有意义。</td></tr>
+                <tr data-search="索提诺"><td>索提诺比率</td><td>只按下行风险计算，比夏普更聚焦亏损一侧。</td></tr>
+                <tr data-search="信息比率"><td>信息比率</td><td>笔记只列了名称，没有写公式。</td></tr>
+                <tr data-search="波动率"><td>波动率</td><td>策略波动率和基准波动率分开看，基准波动越大，基准风险越高。</td></tr>
+                <tr data-search="最大回撤"><td>最大回撤</td><td>一段时间内从高点到低点的最大落差。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="later" data-search="海龟 ETF 期权 PB PE 基本面 技术面 AI">
+          <h2>后续补记</h2>
+          <p>脑图写于 2026-12-18。同一文件夹后来又补了三篇，一并放在这里。</p>
+          <div class="cards">
+            <article class="card" data-search="海龟 20天 ETF 期权 期货">
+              <h3>金融产品</h3>
+              <p>海龟交易法：价格突破 20 天高价就买，跌破就卖。笔记强调它更多是资金和仓位管理。ETF 被认为更适合技术指标，也不会出现财务造假。期权笔记目前只写了到期合约。</p>
+            </article>
+            <article class="card" data-search="PB PE 市净率 市盈率 银行 钢铁">
+              <h3>初步上手</h3>
+              <p>PB 是市值除以净资产，银行和钢铁这类重资产行业通常较低，周期不好时也容易显得便宜。PE 看每股能赚多少钱。</p>
+            </article>
+            <article class="card" data-search="格雷厄姆 PB ROE 西蒙斯 海龟 AI">
+              <h3>基本面还是技术面</h3>
+              <p>基本面一路按格雷厄姆：价格会回到合理，选股例子是 PB 小于 1 且 ROE 大于 5%。技术面一路按西蒙斯和海龟：信息已经在价格里，历史会重演。笔记最后写，现在用 AI，可以两边兼顾。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="sources" data-search="笔记对照 学习计划 Pandas Numpy 平台">
+          <h2>笔记对照</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>文档</th><th>在这张图里的位置</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>量化2-什么是量化</td><td>收益来源：趋势、震荡、套利、高频，以及 alpha 与 beta。</td></tr>
+                <tr><td>量化-量化交易策略实战</td><td>九套写了条件的实战策略。</td></tr>
+                <tr><td>量化选股</td><td>选股因子：白马、成长、规模、价值、质量。</td></tr>
+                <tr><td>量化-因子分析</td><td>因子类别、五分位、IC、换手和 Alpha191。</td></tr>
+                <tr><td>量化择时</td><td>择时指标：趋向、反趋向、通道、量价。</td></tr>
+                <tr><td>量化交易的开发流程</td><td>开发循环、标的分类、网格、以及均线、布林、KDJ、成交量的组合顺序。</td></tr>
+                <tr><td>量化交易入门-回测</td><td>回测流程和绩效指标。</td></tr>
+                <tr><td>书籍-量化黑盒-笔记1</td><td>塞科塔双均线，以及它在 A 股更偏防守的评价。</td></tr>
+                <tr><td>量化交易入门</td><td>单边、套利、多因子、动量、二八轮动、海龟的分类，细节多在截图里。</td></tr>
+                <tr><td>量化框架策略</td><td>写策略用的函数：周期、交易、财务、成分股和行情。不是一套策略。</td></tr>
+                <tr><td>量化交易平台</td><td>平台：JoinQuant、掘金、BigQuant、RiceQuant、TradeBlazer，以及归因分析。</td></tr>
+                <tr><td>量化入门Pandas入门</td><td>Pandas、时间序列和 K 线、MACD、KDJ 的代码练习。</td></tr>
+                <tr><td>量化交易Numpy入门</td><td>NumPy 做股价统计和均线。</td></tr>
+                <tr><td>量化金融学习计划</td><td>学习顺序：双均线、均值回归、动量轮动、多因子，再进因子、机器学习或组合优化。</td></tr>
+                <tr><td>量化入门-风险</td><td>只有标题，风险指标实际写在回测那篇里。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <p>老猪的量化笔记 · 从飞书量化文件夹整理 · 只作学习记录，不构成投资建议</p>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>
