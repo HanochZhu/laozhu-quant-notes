@@ -37,6 +37,7 @@
   --branch-time: #2f6f4e;
   --branch-rule: #6b4c9a;
   --branch-check: #8a5a12;
+  --branch-master: #8c3d4a;
 }
 ```
 
@@ -261,7 +262,8 @@ const io = new IntersectionObserver((entries) => {
 - ❌ 不在正文使用渐变字
 - ❌ 不用纯色块冒充图表
 - ❌ 不把飞书登录链接当成公开资料入口
-- ❌ 不引入与笔记无关的选手战绩
+- ❌ 不把选手公开倍数写成可复制的策略年化
+- ❌ 不把不同来源的账户数字合并成单一口径
 - ❌ 不在移动端制造横向滚动
 - ❌ 不用小于 44px 的点击热区
 

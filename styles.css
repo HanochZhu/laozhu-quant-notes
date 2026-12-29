@@ -22,6 +22,7 @@
   --branch-time: #2f6f4e;
   --branch-rule: #6b4c9a;
   --branch-check: #8a5a12;
+  --branch-master: #8c3d4a;
 }
 
 * { box-sizing: border-box; }
@@ -129,7 +130,7 @@ h3 { margin: 0 0 8px; font-size: 18px; font-family: "Noto Sans SC", sans-serif; 
 .btn-ghost:hover { background: var(--surface); color: var(--text); border-color: var(--accent); }
 
 .section { padding: 48px 0; }
-.section, .card, h2 { scroll-margin-top: 92px; }
+.section, .card, h2, h3 { scroll-margin-top: 92px; }
 .section-head p { margin-top: 0; }
 
 .map-panel {
@@ -178,6 +179,7 @@ h3 { margin: 0 0 8px; font-size: 18px; font-family: "Noto Sans SC", sans-serif; 
 .map-row[data-branch="time"] .map-branch { border-left-color: var(--branch-time); }
 .map-row[data-branch="rule"] .map-branch { border-left-color: var(--branch-rule); }
 .map-row[data-branch="check"] .map-branch { border-left-color: var(--branch-check); }
+.map-row[data-branch="master"] .map-branch { border-left-color: var(--branch-master); }
 .map-node:hover, .map-branch:hover, .map-node.is-active, .map-branch.is-active {
   border-color: var(--accent);
   background: var(--surface-hover);
@@ -241,8 +243,31 @@ h3 { margin: 0 0 8px; font-size: 18px; font-family: "Noto Sans SC", sans-serif; 
   padding: 20px 22px;
 }
 .card:hover { border-color: var(--border-hover); background: var(--surface-hover); }
-.card.is-hit, tr.is-hit, .section.is-hit { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card.is-dim, tr.is-dim, .section.is-dim { opacity: 0.28; }
+.card.is-hit, tr.is-hit, .section.is-hit, .quote.is-hit { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.is-dim, tr.is-dim, .section.is-dim, .quote.is-dim { opacity: 0.28; }
+
+.quote {
+  margin: 12px 0;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+}
+.quote p { margin: 0; color: var(--text); }
+.quote cite {
+  display: block;
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-style: normal;
+  font-size: 13px;
+}
+.source-list {
+  margin: 12px 0 16px;
+  padding-left: 1.2em;
+  color: var(--text-secondary);
+}
+.source-list a { min-height: 44px; display: inline-flex; align-items: center; }
 
 .table-wrap { overflow-x: auto; margin: 16px 0; }
 table {

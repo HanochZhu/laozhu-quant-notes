@@ -68,6 +68,20 @@ const MAP = [
       { title: "模拟盘半年", href: "#check" },
     ],
   },
+  {
+    id: "masters",
+    branch: "master",
+    title: "大佬思考",
+    href: "#masters",
+    leaves: [
+      { title: "乌江望月", href: "#master-wujiang" },
+      { title: "跟随赚钱效应", href: "#master-quotes" },
+      { title: "没有固定模式", href: "#master-quotes" },
+      { title: "节点重仓", href: "#master-frame" },
+      { title: "刀要快", href: "#master-frame" },
+      { title: "写成框架", href: "#master-frame" },
+    ],
+  },
 ];
 
 function renderMap() {
